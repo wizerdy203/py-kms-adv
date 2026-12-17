@@ -18,9 +18,13 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+      - name: Test source IP policy
+        run: python3 -m unittest discover -s tests -v
       - name: Run tests
         run: |
-          cd py-kms; timeout 30 python3 pykms_Server.py -F STDOUT -s ./pykms_database.db &
+          cd py-kms
+          printf '127.0.0.1\n::1\n' > allowlist.txt
+          timeout 30 python3 pykms_Server.py -F STDOUT -s ./pykms_database.db &
           sleep 5
           python3 pykms_Client.py -F STDOUT # fresh client
           python3 pykms_Client.py -F STDOUT -c 174f5409-0624-4ce3-b209-adde1091956b # (maybe) existing client
