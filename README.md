@@ -25,6 +25,10 @@ Semantic versioning is now being used in this project, so checkout the [GitHub R
 ## Documentation
 The wiki has been completely reworked and is now available on [readthedocs.io](https://py-kms.readthedocs.io/en/latest/). It should provide you all the necessary information about how to setup and to use _py-kms_, all without clumping this readme. The documentation also houses more details about the activation procedure with _py-kms_ and how to get GVLK keys.
        
+## Source IP access control
+
+This fork defaults to denying all new service connections. See [IP allowlist configuration](docs/IP-Allowlist.md) before starting the server.
+
 ## Quick start
 - To start the server, execute `python3 pykms_Server.py [IPADDRESS] [PORT]`, the default _IPADDRESS_ is `::` ( all interfaces ) and the default _PORT_ is `1688`.
   - Note that both the address and port are optional.

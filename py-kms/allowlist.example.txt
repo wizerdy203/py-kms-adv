@@ -1,0 +1,7 @@
+# Default DENY. Copy to allowlist.txt and uncomment only intended sources.
+# One IPv4/IPv6 address or canonical CIDR per line.
+# 192.0.2.10
+# 198.51.100.0/24
+# 2001:db8::10
+# 127.0.0.1
+# ::1

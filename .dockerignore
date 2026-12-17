@@ -6,3 +6,5 @@ log/
 *.md
 *.sh
 Makefile
+
+py-kms/allowlist.txt

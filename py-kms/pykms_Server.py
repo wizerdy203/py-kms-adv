@@ -23,6 +23,7 @@ from pykms_Misc import KmsParser, KmsParserException, KmsParserHelp
 from pykms_Misc import kms_parser_get, kms_parser_check_optionals, kms_parser_check_positionals, kms_parser_check_connect
 from pykms_Format import enco, deco, pretty_printer, justify
 from pykms_Connect import MultipleListener
+from pykms_Allowlist import client_allowed
 
 srv_version             = "py-kms_2020-10-01"
 __license__             = "The Unlicense"
@@ -34,6 +35,10 @@ srv_config = {}
 ##---------------------------------------------------------------------------------------------------------------------------------------------------------
 class KeyServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
         daemon_threads = True
+
+        def verify_request(self, request, client_address):
+                # socketserver invokes this before dispatching to a request handler.
+                return client_allowed(client_address, logger = loggersrv)
 
         def __init__(self, server_address, RequestHandlerClass, bind_and_activate = True, want_dual = False):
                 socketserver.BaseServer.__init__(self, server_address, RequestHandlerClass)
